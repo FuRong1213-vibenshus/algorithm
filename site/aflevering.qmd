@@ -46,6 +46,8 @@ Hører til [Modul 2: Hvad koster en algoritme?](modul-2.qmd).
 
 Udvid de tre funktioner, så de **returnerer** antallet af sammenligninger og antallet af bytninger. I insertion sort tæller du hver flytning (`A[i+1] = A[i]`) som en bytning.
 
+**Tip:** Sæt tælleren for sammenligninger lige før `if`, og tælleren for bytninger inde i `if`. Så tæller du også de sammenligninger, der er falske. I insertion sort står sammenligningen `A[i] > key` i `while`-betingelsen. Husk derfor også at tælle den sammenligning, der får løkken til at stoppe.
+
 **Forudsig først:** Hvilken algoritme laver færrest sammenligninger på en liste, der allerede er sorteret? Skriv dit svar og din begrundelse i `readme.md`.
 
 ### Krav til trin 2

@@ -42,7 +42,7 @@ Forløbet varer 3 uger med cirka 5 lektioner om ugen.
 | Uge | Modul | Nyt stof | Projekttrin |
 |---|---|---|---|
 | 1 | [Modul 1: Sortering](modul-1.qmd) | Pseudokode, insertion sort, selection sort, bubble sort | [Trin 1: tre sorteringsalgoritmer](aflevering.qmd#trin-1-tre-sorteringsalgoritmer) |
-| 1 | [Modul 2: Hvad koster en algoritme?](modul-2.qmd) | The hiring problem, tællere, `timeit`, tidskompleksitet | [Trin 2: mål og sammenlign](aflevering.qmd#trin-2-mål-og-sammenlign) |
+| 1 | [Modul 2: Hvad koster en algoritme?](modul-2.qmd) | The hiring problem, store O, `timeit` | [Trin 2: mål og sammenlign](aflevering.qmd#trin-2-mål-og-sammenlign) |
 | 2 | [Modul 3, del 1: Base case og kaldstak](modul-3-del-1.qmd) | Nedtælling, fakultet, Fibonacci, memoization | [Trin 3: rekursion](aflevering.qmd#trin-3-rekursion) |
 | 2 | [Modul 3, del 2: Fraktaler](modul-3-del-2.qmd) | Turtle, Koch-kurven, fraktaltræ, Sierpinski-trekanten | Kan vælges i [trin 6](aflevering.qmd#trin-6-dit-eget-emne) |
 | 2-3 | [Modul 4: Del og hersk](modul-4.qmd) | Merge sort, binær søgning | [Trin 4: merge sort og binær søgning](aflevering.qmd#trin-4-merge-sort-og-binær-søgning) |
@@ -56,8 +56,8 @@ Forløbet varer 3 uger med cirka 5 lektioner om ugen.
 | 1 | Hvad er en algoritme? Insertion sort | Base case og kaldstak | Trin 4 færdigt |
 | 2 | Selection sort og bubble sort | Fibonacci og memoization, trin 3 | Træer: node og børn |
 | 3 | Trin 1 | Fraktaler (workshop) | Binært søgetræ, trin 5 |
-| 4 | The hiring problem, tællere | Merge sort | Dit eget emne: forberedelse |
-| 5 | `timeit`, store O, trin 2 | Binær søgning | Mundtlige oplæg |
+| 4 | The hiring problem, store O | Merge sort | Dit eget emne: forberedelse |
+| 5 | `timeit`, trin 2 | Binær søgning | Mundtlige oplæg |
 
 ## Faglige mål
 

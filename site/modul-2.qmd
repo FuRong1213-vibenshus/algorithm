@@ -14,13 +14,12 @@ title: "Modul 2: Hvad koster en algoritme?"
     - hvorfor prisen kan afhænge af rækkefølgen i inputtet
 - **Tælling:**
     - hvordan en tæller bygges ind i en algoritme
-    - forskellen på sammenligninger og bytninger
-- **Tidsmåling:**
-    - hvordan `timeit` bruges, og hvilke faldgruber der er
-    - hvordan resultaterne vises i en graf
 - **Vækst:**
     - hvad der sker med arbejdet, når $n$ bliver dobbelt så stor
     - hvad $O(n)$, $O(n^2)$ og $O(\log n)$ betyder
+- **Tidsmåling:**
+    - hvordan `timeit` bruges, og hvilke faldgruber der er
+    - hvordan resultaterne vises i en graf
 
 ## Hvad har det med computeren at gøre?
 
@@ -50,7 +49,7 @@ Du møder computerens indre flere gange i forløbet:
 | I computeren | I forløbet |
 |---|---|
 | Et opslag på et indeks er lige hurtigt overalt i listen | Derfor kan [binær søgning](modul-4.qmd#binær-søgning) springe direkte til midten |
-| Processoren sammenligner værdier og flytter data | Det er det arbejde, vi tæller i [Tæl arbejdet](#tæl-arbejdet) |
+| Processoren sammenligner værdier og flytter data | Det er det arbejde, du tæller i [trin 2](aflevering.qmd#trin-2-mål-og-sammenlign) |
 | Hvert funktionskald får plads i hukommelsen på kaldstakken | Det ser vi på med [rekursion](modul-3-del-1.qmd#kaldstakken) |
 | Data kan ligge spredt i hukommelsen og pege på hinanden | Sådan hænger noderne i et [træ](modul-5.qmd) sammen |
 | Databaser bruger ofte træer (indekser) for at læse så lidt som muligt fra disken | Samme idé som i et [søgetræ](modul-5.qmd#binært-søgetræ) |
@@ -98,44 +97,94 @@ Antallet af samtaler er det samme hver gang, men antallet af ansættelser afhæn
 | Værste | kandidaterne bliver bedre og bedre | $n$ |
 | Gennemsnitligt | tilfældig | omkring $\ln n$ |
 
-## Tæl arbejdet
+::: {.callout-note collapse="true"}
+## Ekstra læsning: Hvorfor omkring ln(n) ansættelser?
 
-En tæller er en variabel, der bliver én større, hver gang noget bestemt sker. Her tæller vi sammenligninger:
+Antag, at kandidaterne kommer i **tilfældig rækkefølge**, og at ingen er lige gode. Vi spørger for hver kandidat: hvad er sandsynligheden for, at netop denne kandidat bliver ansat?
 
-```python
-def find_smallest(A):
-    comparisons = 0
-    smallest = A[0]
-    for i in range(1, len(A)):
-        comparisons = comparisons + 1
-        if A[i] < smallest:
-            smallest = A[i]
-    return smallest, comparisons
+Kandidat nummer $k$ bliver kun ansat, hvis kandidaten er **den bedste af de første $k$**. I tilfældig rækkefølge har hver af de $k$ kandidater lige stor chance for at være den bedste. Derfor er
 
+$$P(\text{kandidat } k \text{ bliver ansat}) = \frac{1}{k}$$
 
-smallest, comparisons = find_smallest([5, 2, 4, 1])
-print(smallest, comparisons)  # 1 3
-```
+| Kandidat | Bliver ansat, hvis kandidaten er … | Sandsynlighed |
+|---|---|---|
+| 1 | den første (der er ingen at sammenligne med) | $1$ |
+| 2 | bedre end kandidat 1 | $\frac{1}{2}$ |
+| 3 | den bedste af de første 3 | $\frac{1}{3}$ |
+| … | … | … |
+| $n$ | den bedste af alle | $\frac{1}{n}$ |
 
-Læg mærke til, at tælleren står **før** `if`. Sammenligningen bliver udført, uanset om svaret er sandt eller falsk.
+Det gennemsnitlige antal ansættelser er summen af sandsynlighederne:
 
-Når en løkke ligger inde i en anden løkke, vokser antallet hurtigt. Selection sort på $n$ elementer laver
+$$1 + \frac{1}{2} + \frac{1}{3} + \dots + \frac{1}{n}$$
 
-$$(n-1) + (n-2) + \dots + 2 + 1 = \frac{n(n-1)}{2}$$
+**Kontrol med tre kandidater.** Der er seks mulige rækkefølger, og 3 er den bedste:
 
-sammenligninger.
-
-| $n$ | $\frac{n(n-1)}{2}$ |
+| Rækkefølge | Antal ansættelser |
 |---|---|
-| 10 | 45 |
-| 100 | 4950 |
-| 1000 | 499500 |
+| 1 2 3 | 3 |
+| 1 3 2 | 2 |
+| 2 1 3 | 2 |
+| 2 3 1 | 2 |
+| 3 1 2 | 1 |
+| 3 2 1 | 1 |
 
-Når $n$ bliver 10 gange større, bliver arbejdet cirka 100 gange større.
+Gennemsnittet er $\frac{11}{6} \approx 1{,}83$, og formlen giver også $1 + \frac{1}{2} + \frac{1}{3} = \frac{11}{6}$.
+
+**Hvorfor er summen omkring ln(n)?** Forestil dig leddene som søjler med bredden 1 og højderne $1, \frac{1}{2}, \frac{1}{3}, \dots$ Søjlernes samlede areal ligger tæt på arealet under grafen for $\frac{1}{x}$:
+
+$$\int_1^n \frac{1}{x}\,dx = \ln(n)$$
+
+Søjlerne rager lidt op over grafen, så summen er lidt større end $\ln(n)$. Når $n$ er stor, er forskellen cirka 0,58.
+
+| $n$ | $\ln(n)$ | Gennemsnitligt antal ansættelser |
+|---|---|---|
+| 10 | 2,30 | 2,93 |
+| 100 | 4,61 | 5,19 |
+| 1000 | 6,91 | 7,49 |
+
+Jo længere tid der går, jo bedre er den nuværende medarbejder, og jo sværere er det at finde en, der er bedre.
+
+**Hvad med binær søgning?** Binær søgning er også $O(\log n)$, men af en anden grund: hvert trin **halverer** søgeområdet, så der skal bruges cirka $\log_2(n)$ trin. Forskellen på $\log_2(n)$ og $\ln(n)$ er kun en konstant faktor, og den ser store O bort fra. Store O bliver forklaret i næste afsnit.
+:::
+
+## Store O
+
+I hiring problem var den præcise pris ikke det vigtigste. Det interessante er, hvad der sker, når der kommer flere ansøgere:
+
+| Hvad tæller vi? | Antal | Store O |
+|---|---|---|
+| Samtaler | altid $n$ | $O(n)$ |
+| Ansættelser, bedste tilfælde | 1 | $O(1)$ |
+| Ansættelser, værste tilfælde | $n$ | $O(n)$ |
+| Ansættelser, tilfældig rækkefølge (gennemsnit) | omkring $\ln n$ | $O(\log n)$ |
+
+Med 10 gange så mange ansøgere skal virksomheden holde 10 gange så mange samtaler. Men i tilfældig rækkefølge bliver der i gennemsnit kun ansat cirka 2,3 personer mere.
+
+Store O-notation beskriver, hvordan arbejdet **vokser**, når $n$ bliver stor. Man ser bort fra konstanter og små led. Selection sort laver for eksempel $\frac{n(n-1)}{2}$ sammenligninger, og det bliver til $O(n^2)$.
+
+| Notation | Når $n$ fordobles | Eksempel |
+|---|---|---|
+| $O(1)$ | arbejdet er det samme | slå `A[3]` op i en liste |
+| $O(\log n)$ | ét trin mere | binær søgning |
+| $O(n)$ | dobbelt så meget | samtalerne i hiring problem |
+| $O(n \log n)$ | lidt mere end dobbelt så meget | merge sort |
+| $O(n^2)$ | fire gange så meget | selection sort |
+| $O(2^n)$ | arbejdet bliver kvadreret | alle delmængder af $n$ elementer |
+
+For de tre sorteringsalgoritmer fra modul 1:
+
+| Algoritme | Bedste tilfælde | Værste tilfælde |
+|---|---|---|
+| Insertion sort | $O(n)$ | $O(n^2)$ |
+| Selection sort | $O(n^2)$ | $O(n^2)$ |
+| Bubble sort, der stopper uden bytninger | $O(n)$ | $O(n^2)$ |
+
+Læs mere: [Tidskompleksitet](https://da.wikipedia.org/wiki/Tidskompleksitet)
 
 ## Mål tiden med `timeit`
 
-En tæller siger noget om algoritmen. Et stopur siger også noget om computeren. Med `timeit` kan du måle, hvor lang tid et funktionskald tager.
+En tæller som `hires` siger noget om algoritmen. Et stopur siger også noget om computeren. Med `timeit` kan du måle, hvor lang tid et funktionskald tager.
 
 ```python
 import timeit
@@ -171,29 +220,6 @@ plt.show()
 ```
 
 Her måler vi Pythons egen `sorted`. Skift den ud med dine egne funktioner.
-
-## Store O
-
-Store O-notation beskriver, hvordan arbejdet **vokser**, når $n$ bliver stor. Man ser bort fra konstanter og små led, så $\frac{n(n-1)}{2}$ bliver til $O(n^2)$.
-
-| Notation | Når $n$ fordobles | Eksempel |
-|---|---|---|
-| $O(1)$ | arbejdet er det samme | slå `A[3]` op i en liste |
-| $O(\log n)$ | ét trin mere | binær søgning |
-| $O(n)$ | dobbelt så meget | find det mindste element |
-| $O(n \log n)$ | lidt mere end dobbelt så meget | merge sort |
-| $O(n^2)$ | fire gange så meget | selection sort |
-| $O(2^n)$ | arbejdet bliver kvadreret | alle delmængder af $n$ elementer |
-
-For de tre sorteringsalgoritmer fra modul 1:
-
-| Algoritme | Bedste tilfælde | Værste tilfælde |
-|---|---|---|
-| Insertion sort | $O(n)$ | $O(n^2)$ |
-| Selection sort | $O(n^2)$ | $O(n^2)$ |
-| Bubble sort, der stopper uden bytninger | $O(n)$ | $O(n^2)$ |
-
-Læs mere: [Tidskompleksitet](https://da.wikipedia.org/wiki/Tidskompleksitet)
 
 ## Øvelser til modul 2
 
