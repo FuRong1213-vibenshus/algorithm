@@ -1,0 +1,40 @@
+---
+title: "Materialer"
+---
+
+## Bøger
+
+- [Introduction to Algorithms, third edition](https://www.cs.mcgill.ca/~akroit/math/compsci/Cormen%20Introduction%20to%20Algorithms.pdf)
+- [Systime: Programmering](https://programmering.systime.dk/?id=240)
+    - Øvelse 8.6, 8.7 og 8.9
+    - Øvelse 8.11, 8.13 og 8.14
+
+## Sortering
+
+- [Insertion sort](https://www.geeksforgeeks.org/dsa/insertion-sort-algorithm/)
+- [Selection sort](https://www.geeksforgeeks.org/dsa/selection-sort-algorithm-2/)
+- [Bubble sort](https://www.geeksforgeeks.org/dsa/bubble-sort-algorithm/)
+
+## Effektivitet
+
+- [Tidskompleksitet](https://da.wikipedia.org/wiki/Tidskompleksitet)
+- [timeit](https://docs.python.org/3/library/timeit.html)
+
+## Rekursion
+
+- [Introduction to Recursion](https://www.geeksforgeeks.org/dsa/introduction-to-recursion-2)
+- [Call Stack Recursion](https://dev.to/muirujackson/call-stack-recursion-40eh)
+
+## Fraktaler og turtle
+
+- [Turtle graphics](https://docs.python.org/3/library/turtle.html)
+- [Workshop: Fraktaler og turtle](https://github.com/FuRong1213-vibenshus/algorithm/blob/main/FraktalerOgTurtle_Workshop.ipynb)
+
+## Træer
+
+- [Introduction to tree data structure](https://www.geeksforgeeks.org/dsa/introduction-to-tree-data-structure/)
+
+## Se algoritmerne køre
+
+- [VisuAlgo](https://visualgo.net/en)
+- [Python Tutor](https://pythontutor.com/python-compiler.html#mode=edit)

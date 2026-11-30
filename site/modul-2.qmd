@@ -1,0 +1,226 @@
+---
+title: "Modul 2: Hvad koster en algoritme?"
+---
+
+**Mål:** Du kan undersøge, hvor meget arbejde en algoritme laver, både ved at tælle og ved at måle tid, og du kan forklare, hvad der sker, når inputtet vokser.
+
+**Fagligt fokus:**
+
+- **Computerens hukommelse:**
+    - forskellen på at slå op på en adresse og at søge efter en værdi
+    - hvorfor det koster tid at læse data
+- **Omkostning:**
+    - hvad der kan koste noget i en algoritme
+    - hvorfor prisen kan afhænge af rækkefølgen i inputtet
+- **Tælling:**
+    - hvordan en tæller bygges ind i en algoritme
+    - forskellen på sammenligninger og bytninger
+- **Tidsmåling:**
+    - hvordan `timeit` bruges, og hvilke faldgruber der er
+    - hvordan resultaterne vises i en graf
+- **Vækst:**
+    - hvad der sker med arbejdet, når $n$ bliver dobbelt så stor
+    - hvad $O(n)$, $O(n^2)$ og $O(\log n)$ betyder
+
+## Hvad har det med computeren at gøre?
+
+Computerens hukommelse (RAM) kan ses som en meget lang række nummererede bokse. Nummeret kaldes en **adresse**.
+
+```text
+adresse    100   101   102   103   104   105   106
+          ┌─────┬─────┬─────┬─────┬─────┬─────┬─────┐
+indhold   │  1  │  3  │  4  │  7  │  9  │ 12  │ 15  │
+          └─────┴─────┴─────┴─────┴─────┴─────┴─────┘
+indeks       0     1     2     3     4     5     6
+```
+
+Der er stor forskel på to spørgsmål:
+
+| Spørgsmål | Hvad gør computeren? |
+|---|---|
+| Hvad står der på indeks 5? | Regner adressen ud, 100 + 5 = 105, og **slår op** med det samme |
+| Hvor står tallet 12? | Kender ikke adressen. Et program må **søge** ved at læse bokse og sammenligne |
+
+Hukommelsen leder altså ikke selv efter en værdi. Den henter bare det, der står på en adresse. Det er algoritmen, der bestemmer, **hvilke** bokse der skal læses, og **hvor mange**. Figuren er forenklet: i virkeligheden fylder et tal ofte flere adresser, og en Python-liste gemmer adresserne på sine elementer. Men et opslag på et indeks er stadig hurtigt, uanset hvor lang listen er.
+
+Det betyder noget, fordi det tager tid at hente data. Et opslag i RAM tager typisk omkring 100 nanosekunder. At læse fra en SSD-disk tager cirka tusind gange så lang tid, omkring 0,1 millisekund. Tænk på listen med en million navne fra [forsiden](index.qmd). Hvis hvert navn kræver sin egen læsning fra disken, svarer 20 læsninger til 2 millisekunder, mens en million læsninger tager 100 sekunder.
+
+Du møder computerens indre flere gange i forløbet:
+
+| I computeren | I forløbet |
+|---|---|
+| Et opslag på et indeks er lige hurtigt overalt i listen | Derfor kan [binær søgning](modul-4.qmd#binær-søgning) springe direkte til midten |
+| Processoren sammenligner værdier og flytter data | Det er det arbejde, vi tæller i [Tæl arbejdet](#tæl-arbejdet) |
+| Hvert funktionskald får plads i hukommelsen på kaldstakken | Det ser vi på med [rekursion](modul-3-del-1.qmd#kaldstakken) |
+| Data kan ligge spredt i hukommelsen og pege på hinanden | Sådan hænger noderne i et [træ](modul-5.qmd) sammen |
+| Databaser bruger ofte træer (indekser) for at læse så lidt som muligt fra disken | Samme idé som i et [søgetræ](modul-5.qmd#binært-søgetræ) |
+
+## The hiring problem
+
+Forestil dig, at en virksomhed skal ansætte en ny medarbejder ud fra $n$ ansøgere. Kandidaterne ankommer én ad gangen, og virksomheden skal træffe en beslutning med det samme: enten ansætte kandidaten eller afvise dem for altid.
+
+For hver kandidat skal virksomheden:
+
+1. afholde en samtale, som altid koster en fast pris $c_i$
+2. vurdere kandidaten: er de bedre end den nuværende medarbejder?
+3. hvis ja, fyre den gamle og ansætte den nye, hvilket medfører en ekstra omkostning $c_h$.
+
+Den samlede omkostning afhænger af:
+
+- antal samtaler: $n$
+- antal ansættelser $m$: afhænger af, hvor mange gange en ny "bedre kandidat" dukker op.
+
+$$\text{pris} = n \cdot c_i + m \cdot c_h$$
+
+Som Python-kode, hvor hver kandidat er et tal, og et højere tal er en bedre kandidat:
+
+```python
+def count_hires(candidates):
+    best = 0
+    hires = 0
+    for candidate in candidates:
+        if candidate > best:
+            best = candidate
+            hires = hires + 1
+    return hires
+
+
+print(count_hires([1, 2, 3, 4, 5]))  # 5: hver ny kandidat er bedre
+print(count_hires([5, 4, 3, 2, 1]))  # 1: den første er den bedste
+print(count_hires([3, 1, 4, 2, 5]))  # 3
+```
+
+Antallet af samtaler er det samme hver gang, men antallet af ansættelser afhænger af **rækkefølgen**. Derfor taler man om tre tilfælde:
+
+| Tilfælde | Rækkefølge | Antal ansættelser |
+|---|---|---|
+| Bedste | den bedste kommer først | 1 |
+| Værste | kandidaterne bliver bedre og bedre | $n$ |
+| Gennemsnitligt | tilfældig | omkring $\ln n$ |
+
+## Tæl arbejdet
+
+En tæller er en variabel, der bliver én større, hver gang noget bestemt sker. Her tæller vi sammenligninger:
+
+```python
+def find_smallest(A):
+    comparisons = 0
+    smallest = A[0]
+    for i in range(1, len(A)):
+        comparisons = comparisons + 1
+        if A[i] < smallest:
+            smallest = A[i]
+    return smallest, comparisons
+
+
+smallest, comparisons = find_smallest([5, 2, 4, 1])
+print(smallest, comparisons)  # 1 3
+```
+
+Læg mærke til, at tælleren står **før** `if`. Sammenligningen bliver udført, uanset om svaret er sandt eller falsk.
+
+Når en løkke ligger inde i en anden løkke, vokser antallet hurtigt. Selection sort på $n$ elementer laver
+
+$$(n-1) + (n-2) + \dots + 2 + 1 = \frac{n(n-1)}{2}$$
+
+sammenligninger.
+
+| $n$ | $\frac{n(n-1)}{2}$ |
+|---|---|
+| 10 | 45 |
+| 100 | 4950 |
+| 1000 | 499500 |
+
+Når $n$ bliver 10 gange større, bliver arbejdet cirka 100 gange større.
+
+## Mål tiden med `timeit`
+
+En tæller siger noget om algoritmen. Et stopur siger også noget om computeren. Med `timeit` kan du måle, hvor lang tid et funktionskald tager.
+
+```python
+import timeit
+
+
+def measure(sort_function, numbers):
+    data = numbers.copy()
+    return timeit.timeit(lambda: sort_function(data), number=1)
+```
+
+- `lambda: sort_function(data)` er en lille funktion, som `timeit` kalder, når uret er startet.
+- `number=1` betyder, at kaldet udføres én gang.
+- `numbers.copy()` er nødvendig, fordi sorteringen ændrer listen. Uden kopien ville den næste algoritme få en liste, der allerede er sorteret.
+
+## Vis resultatet i en graf
+
+```python
+import random
+import matplotlib.pyplot as plt
+
+sizes = [200, 400, 600, 800, 1000]
+times = []
+
+for n in sizes:
+    numbers = [random.randint(1, 1000) for _ in range(n)]
+    times.append(measure(sorted, numbers))
+
+plt.plot(sizes, times, marker="o", label="sorted")
+plt.xlabel("n")
+plt.ylabel("tid (sekunder)")
+plt.legend()
+plt.show()
+```
+
+Her måler vi Pythons egen `sorted`. Skift den ud med dine egne funktioner.
+
+## Store O
+
+Store O-notation beskriver, hvordan arbejdet **vokser**, når $n$ bliver stor. Man ser bort fra konstanter og små led, så $\frac{n(n-1)}{2}$ bliver til $O(n^2)$.
+
+| Notation | Når $n$ fordobles | Eksempel |
+|---|---|---|
+| $O(1)$ | arbejdet er det samme | slå `A[3]` op i en liste |
+| $O(\log n)$ | ét trin mere | binær søgning |
+| $O(n)$ | dobbelt så meget | find det mindste element |
+| $O(n \log n)$ | lidt mere end dobbelt så meget | merge sort |
+| $O(n^2)$ | fire gange så meget | selection sort |
+| $O(2^n)$ | arbejdet bliver kvadreret | alle delmængder af $n$ elementer |
+
+For de tre sorteringsalgoritmer fra modul 1:
+
+| Algoritme | Bedste tilfælde | Værste tilfælde |
+|---|---|---|
+| Insertion sort | $O(n)$ | $O(n^2)$ |
+| Selection sort | $O(n^2)$ | $O(n^2)$ |
+| Bubble sort, der stopper uden bytninger | $O(n)$ | $O(n^2)$ |
+
+Læs mere: [Tidskompleksitet](https://da.wikipedia.org/wiki/Tidskompleksitet)
+
+## Øvelser til modul 2
+
+**Øvelse 2.1 – Ansættelser i hånden.** Hvor mange ansættelser giver `[2, 5, 1, 7, 6, 8]`? Kan du bytte om på tallene, så der kun bliver to ansættelser?
+
+**Øvelse 2.2 – Simulér.** Brug `random.shuffle` til at blande kandidaterne 1 til 100, og beregn antallet af ansættelser. Gentag 1000 gange, og find gennemsnittet. Sammenlign med $\ln 100 + 0{,}58 \approx 5{,}2$. (Gennemsnittet er $\ln n$ plus en konstant på cirka 0,58.)
+
+**Øvelse 2.3 – Forudsig tælleren.** Hvad udskriver programmet? Skriv dit bud ned, før du kører det.
+
+```python
+counter = 0
+for i in range(5):
+    for j in range(i):
+        counter = counter + 1
+print(counter)
+```
+
+**Øvelse 2.4 – Find fejlen.** En elev måler to algoritmer og finder, at nummer to altid er lynhurtig. Hvad er gået galt?
+
+```python
+numbers = [random.randint(1, 1000) for _ in range(1000)]
+print(timeit.timeit(lambda: insertion_sort(numbers), number=1))
+print(timeit.timeit(lambda: insertion_sort(numbers), number=1))
+```
+
+**Øvelse 2.5 – Skøn.** En algoritme med $O(n^2)$ bruger 2 sekunder på 10000 elementer. Cirka hvor lang tid bruger den på 20000 elementer? Og på 100000?
+
+## Projekt trin 2: mål og sammenlign
+
+Opgaver og krav til trin 2 står under [Aflevering](aflevering.qmd#trin-2-mål-og-sammenlign).

@@ -1,0 +1,157 @@
+---
+title: "Modul 4: Del og hersk"
+---
+
+**Mål:** Du kan forklare og implementere merge sort og binær søgning, og du kan begrunde, hvorfor de er hurtige på store lister.
+
+**Fagligt fokus:**
+
+- **Del og hersk (divide and conquer):**
+    - hvordan et problem deles i mindre problemer af samme slags
+    - hvordan delresultaterne samles
+- **Merge sort:**
+    - hvordan to sorterede lister flettes til én
+    - hvor rekursionen stopper
+- **Binær søgning:**
+    - hvorfor listen skal være sorteret
+    - hvordan søgeområdet halveres i hvert trin
+- **Iteration eller rekursion:**
+    - hvordan den samme algoritme kan skrives på begge måder
+
+## Idéen
+
+| Trin | Merge sort | Binær søgning |
+|---|---|---|
+| **Del** | del listen i to halvdele | del søgeområdet på midten |
+| **Hersk** | sortér hver halvdel rekursivt | søg videre i den ene halvdel |
+| **Saml** | flet halvdelene sammen | intet at samle |
+
+## Merge sort
+
+1. Del listen i to lige store dele.
+2. Sortér hver del rekursivt (indtil kun ét element er tilbage).
+3. Flet de to sorterede dellister sammen.
+
+```text
+            [5, 2, 4, 1]
+            /          \
+        [5, 2]        [4, 1]          del
+        /    \        /    \
+      [5]    [2]    [4]    [1]        base case
+        \    /        \    /
+        [2, 5]        [1, 4]          flet
+            \          /
+            [1, 2, 4, 5]              flet
+```
+
+Pseudokoden returnerer en **ny** sorteret liste. `A[mid..end]` betyder fra `mid` til og med det sidste element, og her tæller vi fra 0 som i Python.
+
+```text
+Merge_sort(A)
+    if A.length <= 1
+        return A
+    mid = A.length / 2    // rundet ned
+    left = Merge_sort(A[0..mid-1])
+    right = Merge_sort(A[mid..end])
+    return Merge(left, right)
+
+Merge(left, right)
+    result = empty list
+    i = 0
+    j = 0
+    while i < left.length and j < right.length
+        if left[i] <= right[j]
+            append left[i] to result
+            i = i + 1
+        else
+            append right[j] to result
+            j = j + 1
+    append the rest of left to result
+    append the rest of right to result
+    return result
+```
+
+Fletningen af `[2, 5]` og `[1, 4]`:
+
+| Sammenlign | Vælg | `result` |
+|---|---|---|
+| 2 og 1 | 1 | `[1]` |
+| 2 og 4 | 2 | `[1, 2]` |
+| 5 og 4 | 4 | `[1, 2, 4]` |
+| højre liste er tom | 5 | `[1, 2, 4, 5]` |
+
+I Python kan du tage en del af en liste med slicing: `A[:mid]` er alt før `mid`, og `A[mid:]` er resten.
+
+**Hvorfor er den hurtig?** En liste med $n$ elementer kan halveres cirka $\log_2 n$ gange, så der er cirka $\log_2 n$ niveauer. På hvert niveau flettes i alt $n$ elementer. Derfor er merge sort $O(n \log n)$.
+
+Læs mere: s. 30-37 i [Introduction to Algorithms](https://www.cs.mcgill.ca/~akroit/math/compsci/Cormen%20Introduction%20to%20Algorithms.pdf). Bogens udgave sorterer i listen selv og ser derfor lidt anderledes ud.
+
+## Binær søgning
+
+Gæt et tal mellem 1 og 100. Efter hvert gæt får du at vide, om tallet er større eller mindre. Den bedste strategi er at gætte på midten, så halvdelen af tallene falder væk hver gang.
+
+Det samme gælder, når vi leder efter et tal `target` i en **sorteret** liste `A` med `n` elementer:
+
+1. Lad `low` = 0 og `high` = n - 1.
+2. Hvis `high` < `low`, så stop: `target` findes ikke i listen. Returnér -1.
+3. Beregn `guess` som gennemsnittet af `low` og `high`, rundet ned.
+4. Hvis `A[guess]` er lig med `target`, er vi færdige. Returnér `guess`.
+5. Hvis gættet var for lavt (`A[guess]` < `target`), så sæt `low` = `guess` + 1.
+6. Ellers var gættet for højt. Sæt `high` = `guess` - 1.
+7. Gå tilbage til trin 2.
+
+Eksempel: find 7 i `[1, 3, 4, 7, 9, 12, 15]`.
+
+| `low` | `high` | `guess` | `A[guess]` | Resultat |
+|---|---|---|---|---|
+| 0 | 6 | 3 | 7 | fundet på indeks 3 |
+
+Eksempel: find 5 i den samme liste.
+
+| `low` | `high` | `guess` | `A[guess]` | Resultat |
+|---|---|---|---|---|
+| 0 | 6 | 3 | 7 | for højt |
+| 0 | 2 | 1 | 3 | for lavt |
+| 2 | 2 | 2 | 4 | for lavt |
+| 3 | 2 | | | `high` < `low`: returnér -1 |
+
+Læg mærke til, at både `low` og `high` er **med** i søgeområdet. Den aftale skal holde i hele algoritmen.
+
+I Python hedder division med nedrunding `//`: `guess = (low + high) // 2`.
+
+## Øvelser til modul 4
+
+**Øvelse 4.1 – Tegn merge sort.** Tegn figuren med opdeling og fletning for `[8, 3, 6, 1, 7, 2]`.
+
+**Øvelse 4.2 – Flet på papir.** Flet `[1, 4, 6]` og `[2, 3, 9]`, og lav en tabel som ovenfor. Hvor mange sammenligninger bruger du?
+
+**Øvelse 4.3 – Gæt et tal.** Spil gæt et tal mellem 1 og 100 med din makker. Hvad er det største antal gæt, du kan få brug for, når du altid gætter på midten?
+
+**Øvelse 4.4 – Pseudokode.** Skriv pseudokode til binær søgning, både en iterativ og en rekursiv udgave. Hvad er base case i den rekursive?
+
+**Øvelse 4.5 – Usorteret.** Søg efter 3 i `[9, 1, 7, 3, 5]` med binær søgning på papir. Hvad går galt?
+
+**Øvelse 4.6 – Find fejlen.** Funktionen finder nogle af tallene, men ikke alle. Find to tal i listen, som den ikke finder, og ret fejlen.
+
+```python
+def binary_search(A, target):
+    low = 0
+    high = len(A) - 1
+    while low < high:
+        guess = (low + high) // 2
+        if A[guess] == target:
+            return guess
+        elif A[guess] < target:
+            low = guess + 1
+        else:
+            high = guess - 1
+    return -1
+
+print(binary_search([1, 3, 4, 7, 9, 12, 15], 4))
+```
+
+**Øvelse 4.7 – Værste fald.** Hvor mange trin bruger binær søgning højst på 1000 elementer? Og på 1000000? Sammenlign med at lede fra en ende af.
+
+## Projekt trin 4: merge sort og binær søgning
+
+Opgaver og krav til trin 4 står under [Aflevering](aflevering.qmd#trin-4-merge-sort-og-binær-søgning).

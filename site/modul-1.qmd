@@ -1,0 +1,169 @@
+---
+title: "Modul 1: Sortering"
+---
+
+**Mål:** Du kan udføre tre sorteringsalgoritmer på papir, skrive dem i Python og teste, at de virker.
+
+**Fagligt fokus:**
+
+- **Pseudokode:**
+    - hvordan en algoritme beskrives uafhængigt af et programmeringssprog
+    - hvordan pseudokode oversættes til Python
+- **Tre måder at sortere på:**
+    - insertion sort: indsæt det næste element på den rigtige plads
+    - selection sort: find det mindste element, og byt det på plads
+    - bubble sort: byt naboer, der står forkert
+- **Løkker i løkker:**
+    - hvad den ydre og den indre løkke hver især gør
+    - hvilken del af listen der er færdig efter hvert gennemløb
+- **Test:**
+    - hvilke lister der kan afsløre en fejl
+
+## Sorteringsproblemet
+
+- **Input:** en liste med $n$ tal.
+- **Output:** de samme tal, ordnet fra mindst til størst.
+
+Vi bruger listen `[5, 2, 4, 1]` som eksempel hele vejen. Stregen `│` viser grænsen mellem den del, der er færdig, og den del, der ikke er.
+
+I eksemplerne arbejder algoritmerne *i listen selv* (in place). De laver ikke en ny liste, men flytter rundt på elementerne. I Python kan to elementer bytte plads på én linje:
+
+```python
+A = [5, 2, 4, 1]
+A[0], A[3] = A[3], A[0]
+print(A)  # [1, 2, 4, 5]
+```
+
+## Insertion sort
+
+Sådan sorterer mange kort på hånden. Tag det næste kort, og skub det til venstre, indtil det står rigtigt.
+
+```text
+Insertion_sort(A)
+    for j = 2 to A.length
+        key = A[j]
+        // Insert A[j] into the sorted sequence A[1..j-1]
+        i = j-1
+        while i>0 and A[i] > key
+            A[i+1] = A[i]
+            i=i-1
+        A[i+1]=key
+```
+
+| Trin | `key` | Listen bagefter |
+|---|---|---|
+| Start | | `5 │ 2 4 1` |
+| `j = 2` | 2 | `2 5 │ 4 1` |
+| `j = 3` | 4 | `2 4 5 │ 1` |
+| `j = 4` | 1 | `1 2 4 5 │` |
+
+**Pas på indekset.** Pseudokoden tæller fra 1, men Python tæller fra 0:
+
+| Pseudokode | Python |
+|---|---|
+| første element er `A[1]` | første element er `A[0]` |
+| `for j = 2 to A.length` | `for j in range(1, len(A))` |
+| `while i>0` | `while i >= 0` |
+
+Læs mere: [Insertion sort (GeeksforGeeks)](https://www.geeksforgeeks.org/dsa/insertion-sort-algorithm/)
+
+## Selection sort
+
+Man leder gentagne gange efter det mindste element i den del af listen, der endnu ikke er sorteret, og bytter det frem til den korrekte position.
+
+1. Find det mindste element i hele listen, og byt det med elementet på første plads.
+2. Find derefter det næstmindste element i resten af listen (fra position 2 til n), og byt det på plads.
+3. Fortsæt sådan, indtil alle elementer står i rækkefølge.
+
+| Trin | Mindste i resten | Listen bagefter |
+|---|---|---|
+| Start | | `│ 5 2 4 1` |
+| 1 | 1 | `1 │ 2 4 5` |
+| 2 | 2 | `1 2 │ 4 5` |
+| 3 | 4 | `1 2 4 │ 5` |
+
+Efter trin 3 er der kun ét element tilbage, og det står allerede rigtigt.
+
+Læs mere: [Selection sort (GeeksforGeeks)](https://www.geeksforgeeks.org/dsa/selection-sort-algorithm-2/)
+
+## Bubble sort
+
+Man lader de største elementer "boble" op til toppen ved gentagne sammenligninger og bytninger af naboelementer.
+
+1. Sammenlign to naboer. Hvis de står forkert, byt dem.
+2. Gå gennem hele listen.
+3. Gentag processen, indtil der ikke er flere bytninger.
+
+| Gennemløb | Bytninger | Listen bagefter |
+|---|---|---|
+| Start | | `5 2 4 1 │` |
+| 1 | 3 | `2 4 1 │ 5` |
+| 2 | 1 | `2 1 │ 4 5` |
+| 3 | 1 | `1 │ 2 4 5` |
+
+Læs mere: [Bubble sort (GeeksforGeeks)](https://www.geeksforgeeks.org/dsa/bubble-sort-algorithm/)
+
+## Virker den?
+
+En sorteringsfunktion kan se rigtig ud og alligevel fejle på bestemte lister. Sammenlign derfor dit resultat med Pythons egen `sorted()` på flere slags lister:
+
+```python
+import random
+
+
+def test_sort(sort_function):
+    tests = [
+        [],                                             # tom liste
+        [7],                                            # ét element
+        [1, 2, 3, 4],                                   # allerede sorteret
+        [4, 3, 2, 1],                                   # omvendt sorteret
+        [3, 1, 3, 2, 1],                                # dubletter
+        [-2, 5, 0, -9],                                 # negative tal
+        [random.randint(1, 100) for _ in range(50)],    # tilfældige tal
+    ]
+    for numbers in tests:
+        result = numbers.copy()
+        sort_function(result)
+        if result != sorted(numbers):
+            print("FEJL på", numbers, "gav", result)
+            return
+    print("Alle tests er bestået")
+```
+
+`test_sort` får selve funktionen som argument, uden parenteser: `test_sort(insertion_sort)`. Funktionen skal sortere listen i listen selv.
+
+## Øvelser til modul 1
+
+**Øvelse 1.1 – Sortér med kort.** Tag seks spillekort. Sortér dem med insertion sort, selection sort og bubble sort. Din makker kigger på og siger til, hver gang du gør noget, algoritmen ikke ville have gjort.
+
+**Øvelse 1.2 – Udfyld en tabel.** Lav en tabel som dem ovenfor for hver af de tre algoritmer med listen `[6, 3, 8, 2, 5]`.
+
+**Øvelse 1.3 – Gæt algoritmen.** En liste ser sådan ud undervejs. Hvilken af de tre algoritmer kører? Begrund dit svar.
+
+```text
+Start:   7 3 9 1 5
+Trin 1:  1 3 9 7 5
+Trin 2:  1 3 9 7 5
+Trin 3:  1 3 5 7 9
+```
+
+**Øvelse 1.4 – Skriv pseudokode.** Skriv pseudokode til selection sort og bubble sort i samme stil som `Insertion_sort(A)`.
+
+**Øvelse 1.5 – Find fejlen.** Funktionen skal finde indekset for det mindste element, men den går ned. Forudsig fejlen, før du kører koden. Ret den bagefter.
+
+```python
+def find_min_index(A):
+    min_index = 0
+    for i in range(0, len(A) + 1):
+        if A[i] < A[min_index]:
+            min_index = i
+    return min_index
+
+print(find_min_index([5, 2, 4, 1]))
+```
+
+**Øvelse 1.6 – Hvad er altid sandt?** Se på stregen `│` i tabellerne. Hvad kan du sige om elementerne på den sorterede side efter hvert gennemløb? Er det det samme for alle tre algoritmer?
+
+## Projekt trin 1: tre sorteringsalgoritmer
+
+Opgaver og krav til trin 1 står under [Aflevering](aflevering.qmd#trin-1-tre-sorteringsalgoritmer).

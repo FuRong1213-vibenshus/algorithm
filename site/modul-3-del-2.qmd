@@ -1,0 +1,74 @@
+---
+title: "Modul 3, del 2: Fraktaler"
+---
+
+En fraktal er en figur, der består af mindre udgaver af sig selv. Derfor passer den godt til en rekursiv funktion: tegn figuren ved at tegne flere mindre figurer.
+
+## Turtle
+
+Pythons `turtle` styrer en "skildpadde", der tegner en streg, når den går.
+
+```python
+import turtle
+
+turtle.forward(100)
+turtle.left(90)
+turtle.forward(50)
+
+turtle.done()
+```
+
+| Kommando | Det betyder |
+|---|---|
+| `forward(100)` | gå 100 frem |
+| `left(90)`, `right(90)` | drej 90 grader |
+| `penup()`, `pendown()` | løft eller sænk pennen |
+| `goto(x, y)` | gå til et punkt |
+| `speed("fastest")` | tegn hurtigere |
+| `done()` | hold vinduet åbent |
+
+## Dybden er base case
+
+En rigtig fraktal fortsætter i det uendelige. I et program bruger vi en parameter `depth`, som bliver én mindre for hvert niveau. Når `depth` er 0, stopper rekursionen.
+
+Her er en spiral af kvadrater som eksempel på opskriften:
+
+```python
+import turtle
+
+
+def squares(size, depth):
+    if depth == 0:                    # base case
+        return
+    for _ in range(4):                # tegn figuren
+        turtle.forward(size)
+        turtle.left(90)
+    turtle.left(10)
+    squares(size * 0.9, depth - 1)    # en mindre udgave
+
+
+squares(200, 20)
+turtle.done()
+```
+
+## Workshop
+
+I workshoppen tegner du tre kendte fraktaler trin for trin:
+
+| Opgave | Figur | Det rekursive |
+|---|---|---|
+| 1 | Koch-kurven | hver linje erstattes af fire kortere linjer |
+| 2 | Fraktaltræ | hver gren ender i mindre grene |
+| 3 | Sierpinski-trekanten | hver trekant indeholder tre mindre trekanter |
+
+Workshoppen ligger som en notebook: [FraktalerOgTurtle_Workshop.ipynb](https://github.com/FuRong1213-vibenshus/algorithm/blob/main/FraktalerOgTurtle_Workshop.ipynb). Hent den, og åbn den i Jupyter, så du kan skrive din kode i den.
+
+## Øvelser til del 2
+
+**Øvelse 3.7 – Tæl figurerne.** En Sierpinski-funktion tegner én trekant og kalder derefter sig selv tre gange, hvis `depth` er større end 0. Hvor mange trekanter bliver der tegnet ved `depth` 0, 1, 2 og 3? Find en sammenhæng.
+
+**Øvelse 3.8 – Varier.** Ændr vinklen, faktoren `0.9` og dybden i `squares`. Hvad styrer de hver især?
+
+## Videre med fraktaler
+
+Generativ kunst er et af de emner, du kan vælge i [trin 6](aflevering.qmd#trin-6-dit-eget-emne).

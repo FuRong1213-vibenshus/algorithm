@@ -1,0 +1,150 @@
+---
+title: "Modul 3, del 1: Base case og kaldstak"
+---
+
+## En sum
+
+Summen af tallene fra 1 til $n$ kan beskrives med sig selv: det er $n$ plus summen af tallene fra 1 til $n-1$.
+
+```python
+def sum_to(n):
+    if n == 0:                    # base case
+        return 0
+    return n + sum_to(n - 1)      # recursive case
+
+
+print(sum_to(3))  # 6
+```
+
+## Kaldstakken
+
+Hver gang en funktion bliver kaldt, laver Python en *ramme* (frame) til den. Rammerne ligger oven på hinanden i *kaldstakken* (call stack). Den øverste ramme er den, der kører lige nu. De andre venter.
+
+| Trin | Kaldstakken (øverst først) |
+|---|---|
+| `sum_to(3)` kalder `sum_to(2)` | `sum_to(2)`<br>`sum_to(3)` |
+| `sum_to(2)` kalder `sum_to(1)` | `sum_to(1)`<br>`sum_to(2)`<br>`sum_to(3)` |
+| `sum_to(1)` kalder `sum_to(0)` | `sum_to(0)`<br>`sum_to(1)`<br>`sum_to(2)`<br>`sum_to(3)` |
+| `sum_to(0)` returnerer 0 | `sum_to(1)`<br>`sum_to(2)`<br>`sum_to(3)` |
+| `sum_to(1)` returnerer 1 + 0 = 1 | `sum_to(2)`<br>`sum_to(3)` |
+| `sum_to(2)` returnerer 2 + 1 = 3 | `sum_to(3)` |
+| `sum_to(3)` returnerer 3 + 3 = 6 | (tom) |
+
+Det kald, der blev startet sidst, bliver færdigt først.
+
+## Før eller efter det rekursive kald
+
+Det gør en forskel, om koden står før eller efter det rekursive kald:
+
+```python
+def before(n):
+    if n == 0:
+        return
+    print(n)
+    before(n - 1)
+
+
+def after(n):
+    if n == 0:
+        return
+    after(n - 1)
+    print(n)
+
+
+before(3)  # 3 2 1
+after(3)   # 1 2 3
+```
+
+I `after` venter hver `print`, til alle de indre kald er færdige. Derfor kommer tallene i omvendt rækkefølge.
+
+## Fakultet
+
+$n!$ (n fakultet) er produktet af tallene fra 1 til $n$, for eksempel $4! = 4 \cdot 3 \cdot 2 \cdot 1 = 24$. Rekursivt kan det skrives sådan:
+
+$$n! = \begin{cases} 1 & \text{hvis } n = 0 \\ n \cdot (n-1)! & \text{ellers} \end{cases}$$
+
+Den øverste linje er base case, og den nederste er recursive case. Du skriver selv funktionen i øvelse 3.3.
+
+## Fibonacci
+
+Fibonaccitallene er 0, 1, 1, 2, 3, 5, 8, 13 … Hvert tal er summen af de to foregående:
+
+$$F(n) = \begin{cases} n & \text{hvis } n \le 1 \\ F(n-1) + F(n-2) & \text{ellers} \end{cases}$$
+
+Her er der **to** rekursive kald. Kaldene danner et træ:
+
+```text
+                    F(4)
+                  /      \
+              F(3)        F(2)
+             /    \       /   \
+          F(2)   F(1)  F(1)   F(0)
+         /   \
+      F(1)   F(0)
+```
+
+`F(2)` bliver beregnet to gange, og det bliver hurtigt værre:
+
+| $n$ | Antal funktionskald |
+|---|---|
+| 5 | 15 |
+| 10 | 177 |
+| 20 | 21891 |
+| 30 | 2692537 |
+
+## Memoization
+
+Memoization betyder, at funktionen **husker** de resultater, den allerede har beregnet. Huskelisten er en dictionary, som sendes med i hvert kald:
+
+```python
+def fibonacci_memo(n, memo):
+    if n <= 1:
+        return n
+    if n in memo:                 # allerede beregnet
+        return memo[n]
+    memo[n] = fibonacci_memo(n - 1, memo) + fibonacci_memo(n - 2, memo)
+    return memo[n]
+
+
+print(fibonacci_memo(50, {}))  # 12586269025
+```
+
+Nu bliver hvert Fibonaccital kun beregnet én gang.
+
+## Øvelser til del 1
+
+**Øvelse 3.1 – Nedtælling.** Skriv en rekursiv funktion `countdown(n)`, der printer tallene fra `n` ned til 0. Hvad er base case, og hvad er recursive case?
+
+**Øvelse 3.2 – Tegn kaldstakken.** Tegn kaldstakken for `countdown(3)`, når den er højest. Kontrollér med [Python Tutor](https://pythontutor.com/python-compiler.html#mode=edit).
+
+**Øvelse 3.3 – Fakultet.** Skriv en rekursiv funktion `factorial(n)`, der beregner $n!$. Skriv derefter en iterativ version med en for-løkke. Hvilken version er mest effektiv? Hvorfor?
+
+**Øvelse 3.4 – Find fejlen.** Begge funktioner giver `RecursionError`. Forklar hvorfor, og ret dem.
+
+```python
+def length(text):
+    return 1 + length(text[1:])
+
+
+def sum_even(n):
+    if n == 0:
+        return 0
+    return n + sum_even(n - 2)
+
+print(sum_even(7))
+```
+
+**Øvelse 3.5 – Forudsig.** Hvad returnerer `mystery("abc")`? Skriv dit bud ned, før du kører koden.
+
+```python
+def mystery(text):
+    if text == "":
+        return ""
+    return mystery(text[1:]) + text[0]
+```
+
+**Øvelse 3.6 – Diskussion.** Hvornår er rekursion en god idé? Hvornår bør man vælge en iterativ løsning i stedet?
+
+## Projekt trin 3: rekursion
+
+Opgaver og krav til trin 3 står under [Aflevering](aflevering.qmd#trin-3-rekursion).

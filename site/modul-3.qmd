@@ -1,0 +1,39 @@
+---
+title: "Modul 3: Rekursion"
+---
+
+**Mål:** Du kan skrive en rekursiv funktion, forklare, hvad der sker på kaldstakken, og vurdere, hvornår rekursion er en god idé.
+
+**Fagligt fokus:**
+
+- **Rekursion som styringskonstruktion:**
+    - hvad en base case og en recursive case er
+    - hvorfor hvert kald skal komme tættere på base case
+- **Kaldstakken:**
+    - hvordan kaldene lægges oven på hinanden
+    - i hvilken rækkefølge de bliver færdige
+- **Effektivitet:**
+    - hvorfor en simpel rekursiv Fibonacci er langsom
+    - hvordan memoization løser problemet
+- **Rekursive figurer:**
+    - hvordan en fraktal består af mindre udgaver af sig selv
+
+Modulet er delt i to dele.
+
+- [Del 1: Base case og kaldstak](modul-3-del-1.qmd)
+- [Del 2: Fraktaler](modul-3-del-2.qmd)
+
+## Hvad er rekursion?
+
+En rekursiv funktion er en funktion, der **kalder sig selv**. Idéen er at løse et stort problem ved at løse en mindre udgave af det samme problem.
+
+Hver rekursiv funktion har to dele:
+
+| Del | Opgave |
+|---|---|
+| **Base case** | det simpleste tilfælde, som kan besvares med det samme |
+| **Recursive case** | gør problemet mindre, og kald funktionen igen |
+
+Uden en base case stopper kaldene aldrig af sig selv. Python afbryder til sidst programmet med en `RecursionError`.
+
+Læs mere: [Introduction to Recursion](https://www.geeksforgeeks.org/dsa/introduction-to-recursion-2) og [Call Stack Recursion](https://dev.to/muirujackson/call-stack-recursion-40eh)
