@@ -57,19 +57,15 @@ I workshoppen tegner du tre kendte fraktaler trin for trin:
 
 | Opgave | Figur | Det rekursive |
 |---|---|---|
-| 1 | Koch-kurven | hver linje erstattes af fire kortere linjer |
-| 2 | Fraktaltræ | hver gren ender i mindre grene |
-| 3 | Sierpinski-trekanten | hver trekant indeholder tre mindre trekanter |
+| 1 | Fraktaltræ | hver gren ender i mindre grene |
+| 2 | Sierpinski-trekanten | hver trekant indeholder tre mindre trekanter |
+| 3 | Koch-kurven | hver linje erstattes af fire kortere linjer |
 
-Workshoppen ligger som en notebook: [FraktalerOgTurtle_Workshop.ipynb](https://github.com/FuRong1213-vibenshus/algorithm/blob/main/FraktalerOgTurtle_Workshop.ipynb). Hent den, og åbn den i Jupyter, så du kan skrive din kode i den.
+Workshoppen ligger som en notebook: [FraktalerOgTurtle_Workshop.ipynb](https://github.com/FuRong1213-vibenshus/algorithm/blob/main/FraktalerOgTurtle_Workshop.ipynb). Hent den, og åbn den i Jupyter, så du kan skrive din kode i den. Koch-kurven er den sværeste, så den kommer til sidst.
 
 ### Sådan vokser figurerne
 
 Figurerne viser, hvad der bliver tegnet ved dybde 0, 1, 2 og 3. Hvert billede er bygget af det forrige.
-
-**Koch-kurven.** Ved dybde 0 er der én linje. På hvert nyt niveau bliver hver linje delt i tre, og den midterste del bliver erstattet af en spids med to linjer.
-
-![Koch-kurven ved dybde 0, 1, 2 og 3](images/koch.svg){fig-alt="Fire Koch-kurver: en lige linje, en linje med én spids, en linje med fire spidser og en linje med seksten små spidser."}
 
 **Fraktaltræet.** Ved dybde 0 er der kun stammen. På hvert nyt niveau ender hver gren i to nye grene, som er kortere og drejet til hver sin side.
 
@@ -78,6 +74,10 @@ Figurerne viser, hvad der bliver tegnet ved dybde 0, 1, 2 og 3. Hvert billede er
 **Sierpinski-trekanten.** Ved dybde 0 er der én trekant. På hvert nyt niveau kommer der en mindre trekant i hvert af de tre hjørner.
 
 ![Sierpinski-trekanten ved dybde 0, 1, 2 og 3](images/sierpinski.svg){fig-alt="Fire trekanter: en hel trekant, en trekant delt i fire, og to trekanter med flere og flere små trekanter i hjørnerne."}
+
+**Koch-kurven.** Ved dybde 0 er der én linje. På hvert nyt niveau bliver hver linje delt i tre, og den midterste del bliver erstattet af en spids med to linjer.
+
+![Koch-kurven ved dybde 0, 1, 2 og 3](images/koch.svg){fig-alt="Fire Koch-kurver: en lige linje, en linje med én spids, en linje med fire spidser og en linje med seksten små spidser."}
 
 ## Øvelser til del 2
 
