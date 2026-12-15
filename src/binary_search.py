@@ -14,9 +14,9 @@ def binary_search(target, A):
     """
 
     min = 0 
-    max = len(A)
+    max = len(A)-1
     found = -1
-    while max>min:
+    while max>=min:
         guess = min + math.floor((max-min)/2)
         print(min, max, guess)
         if A[guess]==target:
@@ -30,31 +30,21 @@ def binary_search(target, A):
 
 
 def binary_search_rec(target, A, min, max):
-    
+
+    if max < min:             # base case: target is not present
+        return -1
+
     guess = min + math.floor((max-min)/2)
-    while  ((guess>0) and
-           (guess <max) and 
-           (not(A[guess] == target))) :
-        if A[guess]< target:
-            guess = binary_search_rec(target, 
-                                      A, 
-                                      guess+1, 
-                                      max,
-                                      )
-        elif A[guess] > target:
-            guess = binary_search_rec(target, 
-                                      A, 
-                                      min, 
-                                      guess-1)
-    
-    if guess == max:
-        guess = -1
+    if A[guess] == target:    # base case: target is found
+        return guess
+    elif A[guess] < target:
+        return binary_search_rec(target, A, guess+1, max)
+    else:
+        return binary_search_rec(target, A, min, guess-1)
 
-    return guess
 
-    
 A = range(1,10)
 #target = random.choice(A)
 
 target = 0 
-print(f'searching for {target} in A, index is {binary_search_rec(target, A, 0, len(A))}')
+print(f'searching for {target} in A, index is {binary_search_rec(target, A, 0, len(A)-1)}')

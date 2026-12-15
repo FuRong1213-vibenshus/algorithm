@@ -17,8 +17,7 @@ def selection_sort(A):
     l = len(A)
     for i in range(0,l):
         min_index = i
-        j = i
-        for j in range(i, l+1):
+        for j in range(i+1, l):
             if A[j]< A[min_index]:
                 min_index = j
             

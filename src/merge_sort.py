@@ -3,19 +3,14 @@ import math
 
 def merge(A, p, q, r):
     print(f'p: {p}, q: {q}, r: {r}')
-    n1 = q-p+1
-    n2 = r-q
-    L = np.empty(n1)
-    R = np.empty(n2)
-    L = A[p:p+n1]
-    np.append(L,math.inf)
-
-    R = A[q+1:q+n2+1]
-    np.append(R, math.inf)
+    # np.append returns a new array, so L and R are copies of A
+    # math.inf marks the end of each half
+    L = np.append(A[p:q+1], math.inf)
+    R = np.append(A[q+1:r+1], math.inf)
 
     i = 0
     j = 0
-    for k in range(p, r):
+    for k in range(p, r+1):
         if L[i]<=R[j]:
             A[k] = L[i]
             i +=1
@@ -34,4 +29,5 @@ def merge_sort(A, p, r):
 rng = np.random.default_rng(seed = 42)
 arr1= rng.integers(low=0, high=100, size=16)
 print(arr1)
-merge_sort(arr1, 0, 10)
+merge_sort(arr1, 0, len(arr1)-1)
+print(arr1)
