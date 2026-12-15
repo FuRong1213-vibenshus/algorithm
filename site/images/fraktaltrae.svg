@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 200" width="860" height="200" font-family="sans-serif" font-size="15">
+<path d="M100.0,165.0L100.0,110.0" fill="none" stroke="#2780e3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="100.0" y="194" text-anchor="middle" fill="#8a8a8a">dybde 0</text>
+<path d="M320.0,165.0L320.0,110.0 M320.0,110.0L300.8,76.7 M320.0,110.0L339.2,76.7" fill="none" stroke="#2780e3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="320.0" y="194" text-anchor="middle" fill="#8a8a8a">dybde 1</text>
+<path d="M540.0,165.0L540.0,110.0 M540.0,110.0L520.8,76.7 M520.8,76.7L497.4,63.2 M520.8,76.7L520.8,49.7 M540.0,110.0L559.2,76.7 M559.2,76.7L559.2,49.7 M559.2,76.7L582.6,63.2" fill="none" stroke="#2780e3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="540.0" y="194" text-anchor="middle" fill="#8a8a8a">dybde 2</text>
+<path d="M760.0,165.0L760.0,110.0 M760.0,110.0L740.8,76.7 M740.8,76.7L717.4,63.2 M717.4,63.2L698.5,63.2 M717.4,63.2L708.0,46.8 M740.8,76.7L740.8,49.7 M740.8,49.7L731.3,33.4 M740.8,49.7L750.2,33.4 M760.0,110.0L779.2,76.7 M779.2,76.7L779.2,49.7 M779.2,49.7L769.8,33.4 M779.2,49.7L788.7,33.4 M779.2,76.7L802.6,63.2 M802.6,63.2L812.0,46.8 M802.6,63.2L821.5,63.2" fill="none" stroke="#2780e3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="760.0" y="194" text-anchor="middle" fill="#8a8a8a">dybde 3</text>
+</svg>

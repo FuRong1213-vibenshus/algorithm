@@ -51,8 +51,6 @@ Du møder computerens indre flere gange i forløbet:
 | Et opslag på et indeks er lige hurtigt overalt i listen | Derfor kan [binær søgning](modul-4.qmd#binær-søgning) springe direkte til midten |
 | Processoren sammenligner værdier og flytter data | Det er det arbejde, du tæller i [trin 2](aflevering.qmd#trin-2-mål-og-sammenlign) |
 | Hvert funktionskald får plads i hukommelsen på kaldstakken | Det ser vi på med [rekursion](modul-3-del-1.qmd#kaldstakken) |
-| Data kan ligge spredt i hukommelsen og pege på hinanden | Sådan hænger noderne i et [træ](modul-5.qmd) sammen |
-| Databaser bruger ofte træer (indekser) for at læse så lidt som muligt fra disken | Samme idé som i et [søgetræ](modul-5.qmd#binært-søgetræ) |
 
 ## The hiring problem
 

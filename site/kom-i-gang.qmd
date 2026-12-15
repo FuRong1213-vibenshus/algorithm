@@ -22,8 +22,7 @@ algoritmelaboratorium/
 ├── sorting.py        trin 1 og 4
 ├── measure.py        trin 2 og 4
 ├── recursion.py      trin 3
-├── searching.py      trin 4
-└── tree.py           trin 5
+└── searching.py      trin 4
 ```
 
 Opret kun en fil, når du skal bruge den.
@@ -45,4 +44,5 @@ Koden under `if` kører kun, når du starter netop denne fil. I en anden fil kan
 
 ## Se en algoritme trin for trin
 
-På [Python Tutor](https://pythontutor.com/python-compiler.html#mode=edit) kan du køre et lille program linje for linje og se variablene ændre sig. På [VisuAlgo](https://visualgo.net/en) kan du se algoritmerne som animationer.
+På [Python Tutor](https://pythontutor.com/python-compiler.html#mode=edit) kan du køre et lille program linje for linje og se variablene ændre sig. 
+På [VisuAlgo](https://visualgo.net/en) kan du se algoritmerne som animationer.

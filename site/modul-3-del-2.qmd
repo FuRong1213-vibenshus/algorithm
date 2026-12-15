@@ -63,6 +63,22 @@ I workshoppen tegner du tre kendte fraktaler trin for trin:
 
 Workshoppen ligger som en notebook: [FraktalerOgTurtle_Workshop.ipynb](https://github.com/FuRong1213-vibenshus/algorithm/blob/main/FraktalerOgTurtle_Workshop.ipynb). Hent den, og åbn den i Jupyter, så du kan skrive din kode i den.
 
+### Sådan vokser figurerne
+
+Figurerne viser, hvad der bliver tegnet ved dybde 0, 1, 2 og 3. Hvert billede er bygget af det forrige.
+
+**Koch-kurven.** Ved dybde 0 er der én linje. På hvert nyt niveau bliver hver linje delt i tre, og den midterste del bliver erstattet af en spids med to linjer.
+
+![Koch-kurven ved dybde 0, 1, 2 og 3](images/koch.svg){fig-alt="Fire Koch-kurver: en lige linje, en linje med én spids, en linje med fire spidser og en linje med seksten små spidser."}
+
+**Fraktaltræet.** Ved dybde 0 er der kun stammen. På hvert nyt niveau ender hver gren i to nye grene, som er kortere og drejet til hver sin side.
+
+![Fraktaltræet ved dybde 0, 1, 2 og 3](images/fraktaltrae.svg){fig-alt="Fire træer: en lodret stamme, en stamme med to grene, et træ med fire grene i toppen og et træ med otte grene i toppen."}
+
+**Sierpinski-trekanten.** Ved dybde 0 er der én trekant. På hvert nyt niveau kommer der en mindre trekant i hvert af de tre hjørner.
+
+![Sierpinski-trekanten ved dybde 0, 1, 2 og 3](images/sierpinski.svg){fig-alt="Fire trekanter: en hel trekant, en trekant delt i fire, og to trekanter med flere og flere små trekanter i hjørnerne."}
+
 ## Øvelser til del 2
 
 **Øvelse 3.7 – Tæl figurerne.** En Sierpinski-funktion tegner én trekant og kalder derefter sig selv tre gange, hvis `depth` er større end 0. Hvor mange trekanter bliver der tegnet ved `depth` 0, 1, 2 og 3? Find en sammenhæng.
@@ -71,4 +87,4 @@ Workshoppen ligger som en notebook: [FraktalerOgTurtle_Workshop.ipynb](https://g
 
 ## Videre med fraktaler
 
-Generativ kunst er et af de emner, du kan vælge i [trin 6](aflevering.qmd#trin-6-dit-eget-emne).
+Generativ kunst er et af de emner, du kan vælge i [trin 5](aflevering.qmd#trin-5-dit-eget-emne).

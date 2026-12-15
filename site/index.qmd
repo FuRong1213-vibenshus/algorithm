@@ -2,26 +2,33 @@
 title: "Algoritmer og avancerede konstruktioner"
 ---
 
-Forestil dig, at du skal finde et bestemt navn i en liste med en million navne. Hvis listen er rodet, kan du være nødt til at kigge på dem alle. Men hvis den er sorteret, kan du nøjes med at kigge på cirka 20. Hvordan kan det lade sig gøre? Og hvordan får man sorteret så lang en liste?
+Forestil dig, at du skal finde et bestemt navn i en liste med en million navne. 
+Hvis listen er rodet, kan du være nødt til at kigge på dem alle. 
+Men hvis den er sorteret, kan du nøjes med at kigge cirka 20 gange. 
+Hvordan kan det lade sig gøre? Og hvordan får man sorteret så lang en liste?
 
-Det er den slags spørgsmål, forløbet handler om. Der er næsten altid flere måder at løse et problem på, og de kan alle give det rigtige svar. Alligevel kan den ene være færdig på et øjeblik, mens den anden tager flere timer. Forskellen ligger i **algoritmen**, altså den fremgangsmåde, du vælger.
+Det er den slags spørgsmål, forløbet handler om. Der er næsten altid flere måder at løse et problem på, 
+og de kan alle give det rigtige svar. Alligevel kan den ene være færdig på et øjeblik, mens den anden tager flere timer. Forskellen ligger i **algoritmen**, altså den fremgangsmåde, du vælger.
 
 Undervejs skal du arbejde med to spørgsmål:
 
 - **Hvordan** løser man et problem trin for trin, så en computer kan følge opskriften?
 - **Hvordan** måler vi kodens effektivitet, altså hvor meget arbejde en god algoritme sparer?
 
-Du begynder med noget, du kender: at sortere kort på hånden. Derfra går du videre til kode, til funktioner, der kalder sig selv, og til data, der er ordnet som et træ. Du prøver ofte idéerne på papir, før du programmerer dem, og du gætter på resultatet, før du måler det. Det gør ikke noget, hvis du gætter forkert. Det er tit dér, man lærer mest.
 
-Ved siden af undervisningen bygger du **dit eget algoritmelaboratorium**: en samling algoritmer, som du selv har skrevet, testet og undersøgt.
+Ved siden af undervisningen bygger du **dit eget algoritmelaboratorium**: 
+en samling algoritmer, som du selv har skrevet, testet og undersøgt.
 
 ## Hvad er en algoritme?
 
-> An **algorithm** is any well-defined computational procedure that takes some value, or set of values, as **input** and produces some value, or set of values, as **output**. An algorithm is thus a sequence of computational steps that transform the input into the output.
+> An **algorithm** is any well-defined computational procedure that takes some value, 
+> or set of values, as **input** and produces some value, or set of values, as **output**. 
+> An algorithm is thus a sequence of computational steps that transform the input into the output.
 >
 > *Introduction to Algorithms, third edition*
 
-En algoritme er altså en præcis opskrift, der laver et input om til et output. Sortering er et eksempel: inputtet er en liste, og outputtet er de samme elementer i rækkefølge.
+En algoritme er altså en præcis opskrift, der laver et input om til et output. 
+Sortering er et eksempel: inputtet er en liste, og outputtet er de samme elementer i rækkefølge.
 
 Hvorfor kan computeren ikke bare finde det, den leder efter, i sin hukommelse? Det kan du læse om i [Modul 2: Hvad har det med computeren at gøre?](modul-2.qmd#hvad-har-det-med-computeren-at-gøre)
 
@@ -44,18 +51,17 @@ Forløbet varer 3 uger med cirka 5 lektioner om ugen.
 | 1 | [Modul 1: Sortering](modul-1.qmd) | Pseudokode, insertion sort, selection sort, bubble sort | [Trin 1: tre sorteringsalgoritmer](aflevering.qmd#trin-1-tre-sorteringsalgoritmer) |
 | 1 | [Modul 2: Hvad koster en algoritme?](modul-2.qmd) | The hiring problem, store O, `timeit` | [Trin 2: mål og sammenlign](aflevering.qmd#trin-2-mål-og-sammenlign) |
 | 2 | [Modul 3, del 1: Base case og kaldstak](modul-3-del-1.qmd) | Nedtælling, fakultet, Fibonacci, memoization | [Trin 3: rekursion](aflevering.qmd#trin-3-rekursion) |
-| 2 | [Modul 3, del 2: Fraktaler](modul-3-del-2.qmd) | Turtle, Koch-kurven, fraktaltræ, Sierpinski-trekanten | Kan vælges i [trin 6](aflevering.qmd#trin-6-dit-eget-emne) |
-| 2-3 | [Modul 4: Del og hersk](modul-4.qmd) | Merge sort, binær søgning | [Trin 4: merge sort og binær søgning](aflevering.qmd#trin-4-merge-sort-og-binær-søgning) |
-| 3 | [Modul 5: Træer](modul-5.qmd) | Node, børn og efterkommere, binært søgetræ | [Trin 5: et binært søgetræ](aflevering.qmd#trin-5-et-binært-søgetræ) |
-| 3 | Dit eget emne | Forberedelse og mundtlige oplæg | [Trin 6: dit eget emne](aflevering.qmd#trin-6-dit-eget-emne) |
+| 2 | [Modul 3, del 2: Fraktaler](modul-3-del-2.qmd) | Turtle, Koch-kurven, fraktaltræ, Sierpinski-trekanten | Kan vælges i [trin 5](aflevering.qmd#trin-5-dit-eget-emne) |
+| 2-3 | [Modul 4: Del og hersk](modul-4.qmd) | Merge sort, binær søgning, hurtig potensopløftning | [Trin 4: merge sort og binær søgning](aflevering.qmd#trin-4-merge-sort-og-binær-søgning) |
+| 3 | Dit eget emne | Forberedelse og mundtlige oplæg | [Trin 5: dit eget emne](aflevering.qmd#trin-5-dit-eget-emne) |
 
 ### Lektionsplan
 
 | Lektion | Uge 1 | Uge 2 | Uge 3 |
 |---|---|---|---|
-| 1 | Hvad er en algoritme? Insertion sort | Base case og kaldstak | Trin 4 færdigt |
-| 2 | Selection sort og bubble sort | Fibonacci og memoization, trin 3 | Træer: node og børn |
-| 3 | Trin 1 | Fraktaler (workshop) | Binært søgetræ, trin 5 |
+| 1 | Hvad er en algoritme? Insertion sort | Base case og kaldstak | Hurtig potensopløftning |
+| 2 | Selection sort og bubble sort | Fibonacci og memoization, trin 3 | Trin 4 færdigt |
+| 3 | Trin 1 | Fraktaler (workshop) | Dit eget emne: forberedelse |
 | 4 | The hiring problem, store O | Merge sort | Dit eget emne: forberedelse |
 | 5 | `timeit`, trin 2 | Binær søgning | Mundtlige oplæg |
 
@@ -63,7 +69,6 @@ Forløbet varer 3 uger med cirka 5 lektioner om ugen.
 
 - forstå og anvende klassiske algoritmer til søgning og sortering
 - forstå rekursion som en styringskonstruktion
-- kende til og implementere enkle træstrukturer (binært søgetræ)
 - (supplerende) analysere og sammenligne algoritmers effektivitet
 - (supplerende) arbejde med mere komplekse datastrukturer og bruge dem i problemløsning.
 
@@ -73,7 +78,6 @@ Når forløbet er slut, har du:
 
 - fire sorteringsalgoritmer og to søgealgoritmer, som du selv har skrevet og testet
 - grafer, der viser, hvor meget arbejde algoritmerne laver
-- et binært søgetræ
 - et emne, du selv har valgt og kan forklare for andre
 
 Opgaverne og kravene står samlet på siden [Aflevering](aflevering.qmd).

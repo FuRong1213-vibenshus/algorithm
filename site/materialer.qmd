@@ -30,9 +30,14 @@ title: "Materialer"
 - [Turtle graphics](https://docs.python.org/3/library/turtle.html)
 - [Workshop: Fraktaler og turtle](https://github.com/FuRong1213-vibenshus/algorithm/blob/main/FraktalerOgTurtle_Workshop.ipynb)
 
-## Træer
+## Del og hersk
 
-- [Introduction to tree data structure](https://www.geeksforgeeks.org/dsa/introduction-to-tree-data-structure/)
+- [Exponentiation by squaring](https://en.wikipedia.org/wiki/Exponentiation_by_squaring)
+
+## Ekstra: grådige algoritmer
+
+- [Greedy algorithm](https://en.wikipedia.org/wiki/Greedy_algorithm)
+- [Change-making problem](https://en.wikipedia.org/wiki/Change-making_problem)
 
 ## Se algoritmerne køre
 

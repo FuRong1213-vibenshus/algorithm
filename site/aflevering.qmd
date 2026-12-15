@@ -4,7 +4,7 @@ title: "Aflevering – dit algoritmelaboratorium"
 
 Her står alt, hvad du skal lave og aflevere i projektet. Undervisningsmaterialet med gennemgang og øvelser står på modulsiderne i menuen.
 
-Projektet består af seks trin. Et trin er færdigt, når du kan sætte hak ved alle krav, og du har lavet et commit i dit GitHub-repository, for eksempel med beskeden `Trin 2: målinger`.
+Projektet består af fem trin. Et trin er færdigt, når du kan sætte hak ved alle krav, og du har lavet et commit i dit GitHub-repository, for eksempel med beskeden `Trin 2: målinger`.
 
 | Projekttrin | Hører til |
 |---|---|
@@ -12,11 +12,10 @@ Projektet består af seks trin. Et trin er færdigt, når du kan sætte hak ved 
 | [Trin 2: Mål og sammenlign](#trin-2-mål-og-sammenlign) | [Modul 2: Hvad koster en algoritme?](modul-2.qmd) |
 | [Trin 3: Rekursion](#trin-3-rekursion) | [Modul 3: Rekursion](modul-3.qmd) |
 | [Trin 4: Merge sort og binær søgning](#trin-4-merge-sort-og-binær-søgning) | [Modul 4: Del og hersk](modul-4.qmd) |
-| [Trin 5: Et binært søgetræ](#trin-5-et-binært-søgetræ) | [Modul 5: Træer](modul-5.qmd) |
-| [Trin 6: Dit eget emne](#trin-6-dit-eget-emne) | Hele forløbet |
+| [Trin 5: Dit eget emne](#trin-5-dit-eget-emne) | Hele forløbet |
 | [Den endelige aflevering](#den-endelige-aflevering) | Hele forløbet |
 
-Trin 1-5 laver du i dit eget repository. Du må gerne arbejde sammen med en makker, men du skal selv skrive og kunne forklare din kode. Trin 6 laver I i grupper på 2-3.
+Trin 1-4 laver du i dit eget repository. Du må gerne arbejde sammen med en makker, men du skal selv skrive og kunne forklare din kode. Trin 5 laver I i grupper på 2-3.
 
 I flere trin skal du skrive en **forudsigelse**, før du kører koden. Den behøver ikke være rigtig. Det vigtige er, at du bagefter forklarer, hvorfor resultatet blev, som det blev.
 
@@ -89,7 +88,7 @@ Hører til [Modul 4: Del og hersk](modul-4.qmd).
 
 ### Krav til trin 4
 
-- [ ] `sorting.py` indeholder `merge_sort`, som returnerer en ny sorteret liste. Den er testet med de samme lister som i trin 1.
+- [ ] `sorting.py` indeholder `merge_sort(A, p, r)` og `merge(A, p, q, r)`, som sorterer i listen selv. Merge sort består `test_sort` fra [Modul 1](modul-1.qmd#virker-den).
 - [ ] Du har målt køretiden for merge sort og bubble sort på den samme liste med 2000 tal og sammenlignet med din forudsigelse.
 - [ ] `searching.py` indeholder en iterativ og en rekursiv binær søgning, som returnerer indekset eller -1.
 - [ ] Begge søgninger er testet med: første element, sidste element, et element midt i, et tal, der ikke findes, og en tom liste.
@@ -97,38 +96,25 @@ Hører til [Modul 4: Del og hersk](modul-4.qmd).
 
 **Ekstra:** Tegn en graf med køretiden for merge sort og bubble sort for forskellige $n$.
 
-**Tip:** `test_sort` fra modul 1 tester funktioner, der sorterer i listen selv. Merge sort returnerer en ny liste, så testen skal bruge returværdien.
+**Tip:** `test_sort` kalder funktionen med kun én liste. Lav derfor en lille hjælpefunktion, der kalder `merge_sort(A, 0, len(A) - 1)`, og test den.
 
 ---
 
-## Trin 5: Et binært søgetræ
-
-Hører til [Modul 5: Træer](modul-5.qmd).
-
-### Krav til trin 5
-
-- [ ] `tree.py` indeholder klassen `TreeNode` med en værdi, et venstre barn og et højre barn.
-- [ ] Træet har en funktion eller metode til at indsætte en værdi og en til at søge efter en værdi.
-- [ ] En rekursiv funktion udskriver værdierne i sorteret rækkefølge.
-- [ ] `readme.md` viser en tegning af et træ med mindst seks noder, som din kode har bygget.
-
-**Ekstra:** Tæl sammenligninger, når du søger i et træ med 1000 tilfældige tal og i et træ, hvor tallene er indsat i sorteret rækkefølge. Forklar forskellen.
-
----
-
-## Trin 6: Dit eget emne
+## Trin 5: Dit eget emne
 
 Vælg **ét** emne, og arbejd med det i en gruppe på 2-3.
 
 | Emne | Kort beskrivelse |
 |---|---|
-| Dijkstras algoritme | find den korteste vej i et netværk |
+| Dijkstras algoritme | find den korteste vej i et netværk (en grådig algoritme) |
 | Rod cutting problem | skær en stang op, så den giver den højeste pris |
-| Activity-selection problem | vælg flest mulige aktiviteter, der ikke overlapper |
+| Activity-selection problem | vælg flest mulige aktiviteter, der ikke overlapper (en grådig algoritme) |
 | Tower of Hanoi | flyt en stak skiver efter bestemte regler |
 | Generativ kunst | lav dit eget billede med rekursion eller tilfældighed |
 
-### Krav til trin 6
+Grådige algoritmer er forklaret i boksen *Ekstra læsning* i [Modul 4](modul-4.qmd), lige før øvelserne.
+
+### Krav til trin 5
 
 - [ ] I holder et mundtligt oplæg på cirka 5 minutter, og alle siger noget.
 - [ ] I gennemgår et lille eksempel trin for trin, før du viser kode.
@@ -142,7 +128,7 @@ Vælg **ét** emne, og arbejd med det i en gruppe på 2-3.
 
 Projektet afleveres som et GitHub-repository. Det skal indeholde:
 
-- **Koden** fra trin 1-5 og dit emne fra trin 6.
+- **Koden** fra trin 1-4 og dit emne fra trin 5.
 - **En `readme.md`** med dine tabeller, grafer og forklaringer.
 - **En kort refleksion** (ca. en halv side) i din readme, hvor du:
   - sammenligner de fire sorteringsalgoritmer og forklarer, hvornår du ville vælge hver af dem
@@ -153,7 +139,7 @@ Projektet afleveres som et GitHub-repository. Det skal indeholde:
 
 Tjekliste før aflevering:
 
-- [ ] Alle krav i trin 1-6 er opfyldt.
+- [ ] Alle krav i trin 1-5 er opfyldt.
 - [ ] Alle programmer kan køres på en anden computer.
 - [ ] Graferne har aksetekster og forklaring.
 - [ ] Du kan forklare al koden i dit repository mundtligt.

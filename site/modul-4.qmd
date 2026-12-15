@@ -2,7 +2,7 @@
 title: "Modul 4: Del og hersk"
 ---
 
-**Mål:** Du kan forklare og implementere merge sort og binær søgning, og du kan begrunde, hvorfor de er hurtige på store lister.
+**Mål:** Du kan forklare og implementere merge sort, binær søgning og hurtig potensopløftning, og du kan begrunde, hvorfor de er hurtige på store input.
 
 **Fagligt fokus:**
 
@@ -17,14 +17,17 @@ title: "Modul 4: Del og hersk"
     - hvordan søgeområdet halveres i hvert trin
 - **Iteration eller rekursion:**
     - hvordan den samme algoritme kan skrives på begge måder
+- **Hurtig potensopløftning:**
+    - hvordan $x^n$ kan beregnes ud fra $x^{n/2}$
+    - hvorfor delresultatet kun må beregnes én gang
 
 ## Idéen
 
-| Trin | Merge sort | Binær søgning |
-|---|---|---|
-| **Del** | del listen i to halvdele | del søgeområdet på midten |
-| **Hersk** | sortér hver halvdel rekursivt | søg videre i den ene halvdel |
-| **Saml** | flet halvdelene sammen | intet at samle |
+| Trin | Merge sort | Binær søgning | Hurtig potensopløftning |
+|---|---|---|---|
+| **Del** | del listen i to halvdele | del søgeområdet på midten | del eksponenten $n$ i to |
+| **Hersk** | sortér hver halvdel rekursivt | søg videre i den ene halvdel | beregn $x^{n/2}$ rekursivt, én gang |
+| **Saml** | flet halvdelene sammen | intet at samle | gang resultatet med sig selv |
 
 ## Merge sort
 
@@ -44,47 +47,60 @@ title: "Modul 4: Del og hersk"
             [1, 2, 4, 5]              flet
 ```
 
-Pseudokoden returnerer en **ny** sorteret liste. `A[mid..end]` betyder fra `mid` til og med det sidste element, og her tæller vi fra 0 som i Python.
+Pseudokoden følger bogen. Merge sort arbejder hele tiden i **den samme liste** `A`. Den laver ikke nye lister, men får at vide, hvilken del af `A` den skal sortere:
+
+| Navn | Betydning |
+|---|---|
+| `p` | indekset for det første element i delen |
+| `r` | indekset for det sidste element i delen |
+| `q` | midten: venstre halvdel er `A[p..q]`, og højre halvdel er `A[q+1..r]` |
+
+`A[p..q]` betyder elementerne fra indeks `p` til og med indeks `q`. Bogen tæller fra 1, men her tæller vi fra 0 som i Python. Hele listen sorteres derfor med `Merge_sort(A, 0, A.length - 1)`.
 
 ```text
-Merge_sort(A)
-    if A.length <= 1
-        return A
-    mid = A.length / 2    // rundet ned
-    left = Merge_sort(A[0..mid-1])
-    right = Merge_sort(A[mid..end])
-    return Merge(left, right)
+Merge_sort(A, p, r)
+    if p < r                      // mindst to elementer
+        q = (p + r) / 2           // rundet ned
+        Merge_sort(A, p, q)       // sortér venstre halvdel
+        Merge_sort(A, q+1, r)     // sortér højre halvdel
+        Merge(A, p, q, r)         // flet de to halvdele
 
-Merge(left, right)
-    result = empty list
+Merge(A, p, q, r)
+    L = copy of A[p..q]
+    R = copy of A[q+1..r]
+    append ∞ to L
+    append ∞ to R
     i = 0
     j = 0
-    while i < left.length and j < right.length
-        if left[i] <= right[j]
-            append left[i] to result
+    for k = p to r
+        if L[i] <= R[j]
+            A[k] = L[i]
             i = i + 1
         else
-            append right[j] to result
+            A[k] = R[j]
             j = j + 1
-    append the rest of left to result
-    append the rest of right to result
-    return result
 ```
 
-Fletningen af `[2, 5]` og `[1, 4]`:
+Når `p` er lig med `r`, består delen af ét element. Det er base case, og så sker der ingenting.
 
-| Sammenlign | Vælg | `result` |
-|---|---|---|
-| 2 og 1 | 1 | `[1]` |
-| 2 og 4 | 2 | `[1, 2]` |
-| 5 og 4 | 4 | `[1, 2, 4]` |
-| højre liste er tom | 5 | `[1, 2, 4, 5]` |
+`Merge` kopierer de to sorterede halvdele over i `L` og `R`. Derefter skriver den elementerne tilbage i `A` på pladserne fra `p` til `r`, hver gang det mindste af de to forreste elementer. `∞` (uendelig) er en **vagtpost** i enden af hver kopi. Når den ene halvdel er brugt op, står dens `∞` forrest, og den er aldrig mindst. Så kommer resten automatisk fra den anden halvdel.
 
-I Python kan du tage en del af en liste med slicing: `A[:mid]` er alt før `mid`, og `A[mid:]` er resten.
+Fletningen af `A = [2, 5, 1, 4]` med `p = 0`, `q = 1` og `r = 3`, altså `L = [2, 5, ∞]` og `R = [1, 4, ∞]`:
+
+| `k` | Sammenlign `L[i]` og `R[j]` | Vælg | `A` bagefter |
+|---|---|---|---|
+| 0 | 2 og 1 | 1 | `[1, 5, 1, 4]` |
+| 1 | 2 og 4 | 2 | `[1, 2, 1, 4]` |
+| 2 | 5 og 4 | 4 | `[1, 2, 4, 4]` |
+| 3 | 5 og ∞ | 5 | `[1, 2, 4, 5]` |
+
+Undervejs står der gamle værdier i `A`, men det gør ikke noget. De ligger stadig i `L` og `R`.
+
+I Python er `A[p:q+1]` en kopi af `A[p..q]`. Python tager ikke slutindekset med, derfor står der `q+1`. Uendelig hedder `math.inf`, når du har skrevet `import math`.
 
 **Hvorfor er den hurtig?** En liste med $n$ elementer kan halveres cirka $\log_2 n$ gange, så der er cirka $\log_2 n$ niveauer. På hvert niveau flettes i alt $n$ elementer. Derfor er merge sort $O(n \log n)$.
 
-Læs mere: s. 30-37 i [Introduction to Algorithms](https://www.cs.mcgill.ca/~akroit/math/compsci/Cormen%20Introduction%20to%20Algorithms.pdf). Bogens udgave sorterer i listen selv og ser derfor lidt anderledes ud.
+Læs mere: s. 30-37 i [Introduction to Algorithms](https://www.cs.mcgill.ca/~akroit/math/compsci/Cormen%20Introduction%20to%20Algorithms.pdf), hvor `MERGE-SORT` og `MERGE` står på s. 31 og 34, og [Merge sort i Python (GeeksforGeeks)](https://www.geeksforgeeks.org/python/python-program-for-merge-sort/), som bruger de samme idéer uden `∞`.
 
 ## Binær søgning
 
@@ -119,9 +135,110 @@ Læg mærke til, at både `low` og `high` er **med** i søgeområdet. Den aftale
 
 I Python hedder division med nedrunding `//`: `guess = (low + high) // 2`.
 
+## Hurtig potensopløftning
+
+Hvordan beregner man $2^{10}$? Den simple måde er at gange 2 med sig selv:
+
+$$2^{10} = 2 \cdot 2 \cdot 2 \cdot 2 \cdot 2 \cdot 2 \cdot 2 \cdot 2 \cdot 2 \cdot 2$$
+
+Det kræver 9 multiplikationer, og $x^n$ kræver $n - 1$. Men vi kan dele problemet på midten:
+
+$$2^{10} = 2^5 \cdot 2^5$$
+
+Når vi kender $2^5 = 32$, behøver vi kun én multiplikation mere: $32 \cdot 32 = 1024$. Og $2^5$ kan beregnes på samme måde. Fordi 5 er ulige, skal der ganges med ét ekstra 2:
+
+$$2^5 = 2 \cdot 2^2 \cdot 2^2$$
+
+Det giver denne regel:
+
+$$x^n = \begin{cases} 1 & \text{hvis } n = 0 \\ x^{n/2} \cdot x^{n/2} & \text{hvis } n \text{ er lige} \\ x \cdot x^{(n-1)/2} \cdot x^{(n-1)/2} & \text{hvis } n \text{ er ulige} \end{cases}$$
+
+```text
+Power(x, n)
+    if n == 0
+        return 1
+    half = Power(x, n / 2)    // rundet ned
+    if n is even
+        return half * half
+    else
+        return x * half * half
+```
+
+Sådan beregnes $2^{10}$. Tabellen er læst nedefra og op, fordi det inderste kald bliver færdigt først:
+
+| Kald | `half` | Lige eller ulige | Returnerer |
+|---|---|---|---|
+| `Power(2, 10)` | 32 | lige | 32 · 32 = 1024 |
+| `Power(2, 5)` | 4 | ulige | 2 · 4 · 4 = 32 |
+| `Power(2, 2)` | 2 | lige | 2 · 2 = 4 |
+| `Power(2, 1)` | 1 | ulige | 2 · 1 · 1 = 2 |
+| `Power(2, 0)` | | base case | 1 |
+
+**Hvorfor er den hurtig?** Eksponenten bliver halveret i hvert kald, så der er cirka $\log_2 n$ kald, og hvert kald laver højst to multiplikationer. Derfor er hurtig potensopløftning $O(\log n)$, ligesom binær søgning.
+
+| $n$ | Multiplikationer, den simple måde | Multiplikationer, hurtig potensopløftning |
+|---|---|---|
+| 10 | 9 | 6 |
+| 100 | 99 | 10 |
+| 1000 | 999 | 16 |
+| 1000000 | 999999 | 27 |
+
+**Pas på:** det vigtige er variablen `half`. Delresultatet bliver beregnet **én gang** og brugt to gange. Hvis man kalder `Power(x, n / 2)` to gange, er man tilbage ved lige så meget arbejde som den simple måde. Det er samme problem som med Fibonacci i [modul 3](modul-3-del-1.qmd#fibonacci).
+
+Hurtig potensopløftning bruges for eksempel i kryptografi, hvor eksponenten kan have flere hundrede cifre.
+
+::: {.callout-note collapse="true"}
+## Ekstra læsning: En anden strategi – grådige algoritmer
+
+Del og hersk er ikke den eneste strategi. En **grådig algoritme** (greedy algorithm) bygger løsningen op ét skridt ad gangen. I hvert skridt vælger den det, der ser bedst ud lige nu, og den fortryder aldrig et valg.
+
+| Strategi | Idé |
+|---|---|
+| **Del og hersk** | del problemet i mindre problemer af samme slags, løs dem, og saml løsningerne |
+| **Grådig** | tag det valg, der ser bedst ud lige nu, og gå videre |
+
+**Byttepenge.** En kasse skal give 38 kr. tilbage med så få mønter som muligt. Danske mønter er 20, 10, 5, 2 og 1 kr. Den grådige idé er: tag hele tiden den største mønt, der kan bruges.
+
+| Mangler | Største mønt, der kan bruges | Mangler bagefter |
+|---|---|---|
+| 38 | 20 | 18 |
+| 18 | 10 | 8 |
+| 8 | 5 | 3 |
+| 3 | 2 | 1 |
+| 1 | 1 | 0 |
+
+Det giver 5 mønter, og færre kan det ikke gøres.
+
+```text
+Make_change(amount, coins)    // coins er sorteret fra størst til mindst
+    result = empty list
+    for each coin in coins
+        while amount >= coin
+            append coin to result
+            amount = amount - coin
+    return result
+```
+
+**Virker den altid?** Forestil dig et land med mønterne 4, 3 og 1, hvor der skal gives 6 tilbage.
+
+| Metode | Mønter | Antal |
+|---|---|---|
+| Grådig | 4 + 1 + 1 | 3 |
+| Bedste løsning | 3 + 3 | 2 |
+
+Den grådige algoritme tog 4, fordi det så bedst ud, og den kunne ikke fortryde bagefter. Med danske mønter giver den grådige metode altid færrest mønter, men med andre møntsystemer gør den ikke.
+
+Grådige algoritmer er ofte simple og hurtige. Men man skal altid spørge: **giver den den bedste løsning hver gang?** Nogle gange kan det bevises. Andre gange er der et modeksempel, og så må man bruge en anden metode. To af emnerne i [trin 5](aflevering.qmd#trin-5-dit-eget-emne), Dijkstras algoritme og activity-selection problem, er grådige algoritmer, der altid finder den bedste løsning.
+
+**Prøv selv:**
+
+- Skriv `make_change(amount, coins)` i Python, og test den med 38 kr.
+- Find et møntsystem med tre mønter, hvor den ene er 1, og et beløb, hvor den grådige metode ikke giver færrest mønter.
+:::
+
 ## Øvelser til modul 4
 
-**Øvelse 4.1 – Tegn merge sort.** Tegn figuren med opdeling og fletning for `[8, 3, 6, 1, 7, 2]`.
+**Øvelse 4.1 – Tegn merge sort.** Tegn figuren med opdeling og fletning for `[8, 3, 6, 1, 7, 2]`. Skriv `p`, `q` og `r` ved hvert kald af `Merge_sort`.
 
 **Øvelse 4.2 – Flet på papir.** Flet `[1, 4, 6]` og `[2, 3, 9]`, og lav en tabel som ovenfor. Hvor mange sammenligninger bruger du?
 
@@ -151,6 +268,21 @@ print(binary_search([1, 3, 4, 7, 9, 12, 15], 4))
 ```
 
 **Øvelse 4.7 – Værste fald.** Hvor mange trin bruger binær søgning højst på 1000 elementer? Og på 1000000? Sammenlign med at lede fra en ende af.
+
+**Øvelse 4.8 – Potens på papir.** Beregn $3^{13}$ med hurtig potensopløftning, og lav en tabel som den for $2^{10}$. Hvor mange multiplikationer bruger du?
+
+**Øvelse 4.9 – Implementér.** Skriv `power(x, n)` i Python efter pseudokoden. Tilføj en tæller for multiplikationer, og sammenlign med en for-løkke for $n$ = 10, 100 og 1000. Kontrollér resultatet med `x ** n`.
+
+**Øvelse 4.10 – Rigtig, men langsom.** Funktionen giver det rigtige resultat. Hvor mange gange bliver `power` kaldt, når $n = 16$? Hvad er forskellen fra pseudokoden?
+
+```python
+def power(x, n):
+    if n == 0:
+        return 1
+    if n % 2 == 0:
+        return power(x, n // 2) * power(x, n // 2)
+    return x * power(x, n // 2) * power(x, n // 2)
+```
 
 ## Projekt trin 4: merge sort og binær søgning
 
